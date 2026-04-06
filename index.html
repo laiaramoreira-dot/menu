@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Contorno Branco para Azul</title>
+    <style>
+        body {
+            background-color: #252839;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav li {
+            margin: 15px 0;
+            /* Inline-block garante que a largura do LI seja igual à da palavra */
+            display: table; 
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 4rem;
+            text-transform: uppercase;
+            display: block;
+            position: relative;
+            padding: 0 5px;
+            
+            /* Estado Inicial: Apenas contorno BRANCO */
+            color: transparent;
+            -webkit-text-stroke: 1px #fff;
+            
+            /* Gradiente de Preenchimento Azul */
+            background: linear-gradient(to right, #007bff 50%, transparent 50%);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            transition: background-position 0.6s ease, -webkit-text-stroke 0.6s ease;
+        }
+
+        /* A Barrinha Vertical */
+        nav li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #007bff;
+            box-shadow: 0 0 15px #007bff;
+            z-index: 5;
+            /* A barra começa no início e move até o fim da largura do LI */
+            transition: left 0.6s ease;
+        }
+
+        /* Efeito de Hover */
+        nav li:hover a {
+            background-position: 0% 0;
+            /* O contorno também muda para azul para um visual mais limpo */
+            -webkit-text-stroke: 1px #007bff;
+        }
+
+        nav li:hover::before {
+            /* Move exatamente até o final de cada palavra */
+            left: 100%;
+            transform: translateX(-100%); /* Ajuste para não passar da borda */
+        }
+
+        /* Reset suave ao tirar o mouse */
+        nav li::before {
+            transition: left 0.6s ease;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+</body>
+</html>
